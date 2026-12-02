@@ -11,7 +11,7 @@ const STATUS_LABEL: Record<string, string> = { published: "Publicada", hidden: "
 export default async function AdminImagesPage() {
   const supabase = await createClient();
   const { data } = await supabase
-    .from("images").select("id,title,status,preview_path,created_at,profiles(username)")
+    .from("images").select("id,title,status,preview_path,created_at,profiles!images_user_id_fkey(username)")
     .order("created_at", { ascending: false }).limit(60);
   return (
     <ul className="divide-y rounded-2xl border bg-card">
