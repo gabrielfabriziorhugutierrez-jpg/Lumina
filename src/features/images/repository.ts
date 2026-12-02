@@ -13,7 +13,7 @@ type Raw = ImageRow & {
 const selectFor = (f: ImageFilters) =>
   [
     "*",
-    "profiles!inner(username,display_name,avatar_url)",
+    "profiles!images_user_id_fkey!inner(username,display_name,avatar_url)",
     f.category ? "categories!inner(id,name,slug)" : "categories(id,name,slug)",
     f.tag ? "image_tags!inner(tags!inner(id,name,slug))" : "image_tags(tags(id,name,slug))",
   ].join(",");
