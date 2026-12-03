@@ -10,7 +10,7 @@ jobs:
   database:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: supabase/setup-cli@v1
         with: { version: latest }
       - run: supabase link --project-ref ${{ secrets.SUPABASE_PROJECT_REF }}
@@ -23,7 +23,7 @@ jobs:
     needs: database
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm install --global vercel@latest
